@@ -1,0 +1,1303 @@
+@startuml
+class entity.tower.BallistaTower {
+- {static} double[][] PIVOT
+- {static} int COST
+- {static} int DAMAGE
+- {static} double RANGE
+- {static} double FIRE_DELAY
+- {static} double BOLT_HEIGHT
+- {static} int UPGRADE_DAMAGE
+- {static} double UPGRADE_RANGE
+- {static} double RECOIL_DISTANCE
+- {static} double IDLE_SPEED
+- {static} double IDLE_ANGLE
+- {static} double RECOIL_SQUEEZE
++ <<Create>> BallistaTower(double,double)
++ String getName()
++ String getSpecialInfo()
+# String getImageName()
+# String getShootSound()
+# Bullet createBullet(Enemy)
++ void upgrade()
+# boolean canTurn()
+# void drawParts(GraphicsContext,String,double,double)
+}
+
+
+class entity.bullet.IceShard {
+- {static} double SPEED
+- {static} double DRAW_SIZE
+- {static} double SLOW_TIME
+- double slowFactor
++ <<Create>> IceShard(double,double,Enemy,int,double)
+# void onHit(GameLogic)
+# String getImageName()
+# double getDrawSize()
+}
+
+
+interface entity.base.Updatable {
+~ void update(double,GameLogic)
+}
+
+class entity.bullet.CannonBall {
+- {static} double SPEED
+- {static} double DRAW_SIZE
+- double splashRadius
++ <<Create>> CannonBall(double,double,Enemy,int,double)
+# void onHit(GameLogic)
+# String getImageName()
+# double getDrawSize()
++ double getSplashRadius()
+}
+
+
+class entity.tower.ArcherTower {
+- {static} double[][] FLAG
+- {static} double[][] MEN
+- {static} int COST
+- {static} int DAMAGE
+- {static} double RANGE
+- {static} double FIRE_DELAY
+- {static} double ARROW_HEIGHT
+- {static} int UPGRADE_DAMAGE
+- {static} double UPGRADE_SPEED
+- {static} double FLAG_START_OFFSET
+- {static} double FLAG_WAVE_SPEED
+- {static} double FLAG_WAVE_LENGTH
+- {static} double FLAG_WAVE_HEIGHT
+- {static} double STRIP_WIDTH
+- {static} double FLAG_HEIGHT
+- {static} double BOB_SPEED
+- {static} double BOB_OFFSET
+- {static} double BOB_HEIGHT
+- {static} double PULL_DISTANCE
++ <<Create>> ArcherTower(double,double)
++ String getName()
++ String getSpecialInfo()
+# String getImageName()
+# String getShootSound()
+# Bullet createBullet(Enemy)
++ void upgrade()
+# boolean canTurn()
+# void drawParts(GraphicsContext,String,double,double)
+}
+
+
+abstract class entity.bullet.Bullet {
+- Enemy target
+- int damage
+- double speed
+- double targetX
+- double targetY
+- double angle
++ <<Create>> Bullet(double,double,Enemy,int,double)
+# {abstract}String getImageName()
+# {abstract}double getDrawSize()
++ void update(double,GameLogic)
+# void onHit(GameLogic)
++ void draw(GraphicsContext)
++ Enemy getTarget()
++ int getDamage()
+}
+
+
+class utils.SoundManager {
++ {static} String MENU_MUSIC
++ {static} String GAME_MUSIC
++ {static} String BOSS_MUSIC
+- {static} int COPIES
+- {static} double DEFAULT_MUSIC_VOLUME
+- {static} double DEFAULT_EFFECT_VOLUME
+- {static} double SHOOT_VOLUME
+- {static} double DIE_VOLUME
+- {static} double MUSIC_LEVEL
+- {static} double SILENT_VOLUME
+- {static} double DECIBEL_FACTOR
+- {static} HashMap<String,Clip[]> CLIPS
+- {static} HashMap<String,Integer> NEXT_INDEX
+- {static} HashMap<String,Clip> MUSIC_CLIPS
+- {static} boolean isEnabled
+- {static} double musicVolume
+- {static} double effectVolume
+- {static} String currentMusic
++ {static} void setEnabled(boolean)
++ {static} void play(String)
+- {static} Clip getNextClip(String)
+- {static} double getBaseVolume(String)
+- {static} Clip loadClip(String)
+- {static} void setVolume(Clip,double)
+- {static} Clip getMusicClip(String)
++ {static} void preloadMusic()
++ {static} void playMusic(String)
+- {static} void stopCurrentMusic()
++ {static} void stopMusic()
++ {static} void setMusicVolume(double)
++ {static} void setEffectVolume(double)
+- {static} double clamp(double)
++ {static} double getMusicVolume()
++ {static} double getEffectVolume()
+}
+
+
+class entity.effect.Particle {
+- {static} double MIN_SIZE
+- {static} double GROW_SIZE
+- double x
+- double y
+- double vx
+- double vy
+- double maxLife
+- double life
+- double size
+- Color color
++ <<Create>> Particle(double,double,double,double,double,double,Color)
++ void update(double)
++ void draw(GraphicsContext)
++ double getX()
++ double getY()
++ boolean isDead()
+}
+
+
+class entity.tower.LightningTower {
+- {static} double[][] PIVOT
+- {static} int COST
+- {static} int DAMAGE
+- {static} double RANGE
+- {static} double FIRE_DELAY
+- {static} int START_CHAINS
+- {static} double START_STUN
+- {static} double BOLT_HEIGHT
+- {static} int UPGRADE_DAMAGE
+- {static} double UPGRADE_STUN
+- {static} double ROUND_SCALE
+- {static} double FLASH_TIME
+- {static} double ORB_RAISE
+- {static} Color ORB_COLOR
+- {static} double ORB_GLOW_MIN
+- {static} double ORB_GLOW_PULSE
+- {static} double ORB_PULSE_SPEED
+- {static} double FLASH_GLOW
+- {static} double ORB_RADIUS
+- {static} double ORB_SIZE
+- {static} double SPARK_CHANCE
+- {static} Color SPARK_COLOR
+- {static} double SPARK_LINE_WIDTH
+- {static} double SPARK_MIN_LENGTH
+- {static} double SPARK_LENGTH_RANGE
+- {static} double SPARK_BEND
+- {static} double RANDOM_CENTER
+- {static} double SPARK_JITTER
+- {static} double FLOAT_SPEED
+- {static} double FLOAT_HEIGHT
+- {static} double RECOIL_LIFT
+- {static} double SPIN_SPEED
+- {static} double MIN_SPIN
+- {static} double RECOIL_GROW
+- int chainCount
+- double stunTime
+- double flashTimer
++ <<Create>> LightningTower(double,double)
++ String getName()
++ String getSpecialInfo()
+# String getImageName()
+# String getShootSound()
+# Bullet createBullet(Enemy)
++ void upgrade()
++ int getChainCount()
++ double getStunTime()
+# void onShoot()
+# void updateEffects(double)
+# void drawEffectsFront(GraphicsContext)
+- double randomJitter()
+# void drawParts(GraphicsContext,String,double,double)
+}
+
+
+class gui.GameScreen {
++ {static} int SIDE_WIDTH
++ {static} int WIDTH
++ {static} int HEIGHT
+- {static} double OVERLAY_SPACING
+- {static} double NANOS_PER_SECOND
+- {static} double MAX_DT
+- {static} Color GAME_OVER_COLOR
+- {static} int TITLE_SIZE
+- {static} int INFO_SIZE
+- {static} double OVERLAY_BUTTON_WIDTH
+- {static} int OVERLAY_BUTTON_FONT
+- {static} int FAST_SPEED
+- GameLogic logic
+- GameCanvas canvas
+- SidePanel sidePanel
+- VBox overlay
+- AnimationTimer timer
+- long lastTime
+- boolean isPaused
+- int speed
+- int lastWave
+- boolean isWaveRunningBefore
+- boolean isEndShown
+- int lastUnlocked
++ <<Create>> GameScreen()
++ void start()
+- void gameLoop(double)
+- void checkWaveMessages()
+- String findNewTower()
+- String findTowerForWave(int)
+- void checkMusic()
+- void checkGameEnd()
+- void showEndOverlay(String,Color)
++ void togglePause()
+- void showPauseOverlay()
+- Button createMenuButton()
+- Label createTitle(String,Color)
+- Button createOverlayButton(String)
++ void openSettings()
++ void stop()
++ void changeSpeed()
++ int getSpeed()
++ boolean isPaused()
++ GameCanvas getCanvas()
++ SidePanel getSidePanel()
+}
+
+
+interface entity.base.Damageable {
+~ void takeDamage(int)
+~ boolean isDead()
+~ int getHp()
+~ int getMaxHp()
+}
+
+class utils.SpriteManager {
+- {static} HashMap<String,Image> IMAGES
++ {static} Image get(String)
+}
+
+
+class logic.WaveManager {
++ {static} int MAX_WAVE
+- {static} double SPAWN_DELAY
+- {static} double HP_GROWTH
+- {static} double HP_CURVE
+- {static} int BASE_SOLDIERS
+- {static} int ARCHER_WAVE
+- {static} int KNIGHT_WAVE
+- {static} int BRUTE_WAVE
+- int currentWave
+- ArrayList<Enemy> spawnQueue
+- double spawnTimer
++ <<Create>> WaveManager()
++ void startNextWave(double,double)
++ ArrayList<Enemy> createWave(int,double,double)
+- void addMonsters(ArrayList<Enemy>,int,double,double)
+- int countArchers(int)
+- int countKnights(int)
+- int countBrutes(int)
++ void update(double,GameLogic)
++ boolean isSpawning()
++ int getCurrentWave()
++ int getRemainingToSpawn()
++ boolean isLastWave()
+}
+
+
+class entity.enemy.SkeletonArcher {
+- {static} int HP
+- {static} double SPEED
+- {static} int REWARD
+- {static} int BASE_DAMAGE
+- {static} double SIZE
++ <<Create>> SkeletonArcher(double,double)
++ String getName()
+# String getImageName()
++ void applySlow(double,double)
+}
+
+
+class gui.Theme {
++ {static} Color GOLD
++ {static} Color LIGHT_GOLD
++ {static} Color TEXT
++ {static} String FONT
++ {static} String PANEL
++ {static} String BOX
++ {static} String OVERLAY
+- {static} double TITLE_SHADOW_RADIUS
+- {static} double TITLE_SHADOW_SPREAD
+- {static} String HAND_CURSOR
+- {static} String BUTTON
+- {static} String BUTTON_HOVER
+- {static} String BUTTON_ACTIVE
+- {static} String BUTTON_DISABLED
++ {static} Button createButton(String,double,int)
++ {static} void updateButton(Button)
++ {static} void setActive(Button)
++ {static} Label createTitle(String,int,Color)
++ {static} Label createText(String,int)
+}
+
+
+class entity.bullet.LightningBolt {
++ {static} double CHAIN_RANGE
+- {static} double SPEED
+- {static} double DRAW_SIZE
+- {static} double HIT_POINT_HEIGHT
+- {static} double CHAIN_DAMAGE_FALLOFF
+- int chainCount
+- double stunTime
+- double startX
+- double startY
++ <<Create>> LightningBolt(double,double,Enemy,int,int,double)
+# void onHit(GameLogic)
+- Enemy findNext(ArrayList<Enemy>,Enemy,ArrayList<Enemy>)
++ void draw(GraphicsContext)
+# String getImageName()
+# double getDrawSize()
+}
+
+
+abstract class entity.enemy.Enemy {
++ {static} int WALK_FRAMES
+- {static} String FRONT
+- {static} double PIXELS_PER_WALK_FRAME
+- {static} double TURN_DURATION
+- {static} double HIT_FLASH_TIME
+- {static} double FEET_OFFSET
+- {static} Color SHADOW_COLOR
+- {static} double SHADOW_LEFT
+- {static} double SHADOW_TOP
+- {static} double SHADOW_WIDTH
+- {static} double SHADOW_HEIGHT
+- {static} Color SLOW_COLOR
+- {static} double SLOW_LEFT
+- {static} double SLOW_TOP
+- {static} double SLOW_WIDTH
+- {static} double SLOW_HEIGHT
+- {static} Color HIT_COLOR
+- {static} double HIT_LEFT
+- {static} double HIT_TOP
+- {static} double HIT_WIDTH
+- {static} double HIT_HEIGHT
+- {static} double TURN_SQUEEZE_MIN
+- {static} double TURN_SQUEEZE_RANGE
+- {static} Color STUN_AURA_COLOR
+- {static} Color STUN_SPARK_COLOR
+- {static} double STUN_AURA_LEFT
+- {static} double STUN_AURA_WIDTH
+- {static} double STUN_LINE_WIDTH
+- {static} int STUN_SPARKS
+- {static} double STUN_SPIN_SPEED
+- {static} double STUN_BLINK_SPEED
+- {static} double STUN_ORBIT_X
+- {static} double STUN_ORBIT_Y
+- {static} double STUN_ORBIT_CENTER
+- {static} double ZIGZAG_HEIGHT
+- {static} double ZIGZAG_STEP
+- {static} double ZIGZAG_WIDTH
+- {static} double FLAME_OFFSET
+- {static} Color BURN_AURA_COLOR
+- {static} Color FLAME_OUTER_COLOR
+- {static} Color FLAME_INNER_COLOR
+- {static} int FLAME_COUNT
+- {static} double FLAME_SPACING
+- {static} double FLAME_TOP
+- {static} double FLAME_FLICKER_SPEED
+- {static} double FLAME_FLICKER_HEIGHT
+- {static} double OUTER_FLAME_HALF_WIDTH
+- {static} double OUTER_FLAME_WIDTH
+- {static} double OUTER_FLAME_HEIGHT
+- {static} double INNER_FLAME_DROP
+- {static} double INNER_FLAME_WIDTH
+- {static} double INNER_FLAME_HEIGHT
+- {static} double HP_BAR_GAP
+- {static} double HP_BAR_WIDTH
+- {static} double HP_BAR_HEIGHT
+- {static} Color HP_BAR_BACK
+- {static} double HP_HIGH
+- {static} double HP_LOW
+- int maxHp
+- int hp
+- double baseSpeed
+- int reward
+- int damageToBase
+- double size
+- int waypointIndex
+- double distanceTravelled
+- double slowTimer
+- double slowFactor
+- double stunTimer
+- double burnTimer
+- double burnDps
+- double burnDamageStore
+- double animTime
+- double walkCycle
+- double hitFlash
+- String facing
+- String previousFacing
+- double turnProgress
+- boolean hasReachedEnd
++ <<Create>> Enemy(double,double,int,double,int,int,double)
++ {abstract}String getName()
+# {abstract}String getImageName()
++ void update(double,GameLogic)
+- void updateTimers(double)
+- void updateBurn(double)
++ void applyBurn(double,double)
++ void applyStun(double)
++ boolean isStunned()
++ boolean isBurning()
++ boolean isBoss()
+- void moveAlongPath(double,ArrayList<double[]>)
+- double moveTowards(double[],double)
+- void updateFacing(double,double)
++ void takeDamage(int)
++ void applySlow(double,double)
++ void scaleHp(double)
++ double getCurrentSpeed()
++ void draw(GraphicsContext)
+- void drawStatus(GraphicsContext,double)
+- void drawFrame(GraphicsContext,String,int,double,double)
+- void drawStun(GraphicsContext,double)
+- void drawFlames(GraphicsContext,double)
+- void drawHpBar(GraphicsContext,double)
++ boolean isSlowed()
++ boolean isDead()
++ int getHp()
++ int getMaxHp()
++ int getReward()
++ int getDamageToBase()
++ double getDistanceTravelled()
++ boolean hasReachedEnd()
++ double getSize()
+}
+
+
+class entity.effect.LightningEffect {
+- {static} double LIFE_TIME
+- {static} double FLICKER_RATE
+- {static} int SEED_STEP
+- {static} int BRANCH_SEED_OFFSET
+- {static} Color START_GLOW_COLOR
+- {static} double START_GLOW_ALPHA
+- {static} double START_GLOW_RADIUS
+- {static} double START_GLOW_SIZE
+- {static} Color OUTER_BOLT_COLOR
+- {static} double OUTER_BOLT_ALPHA
+- {static} double OUTER_BOLT_WIDTH
+- {static} Color MIDDLE_BOLT_COLOR
+- {static} double MIDDLE_BOLT_ALPHA
+- {static} double MIDDLE_BOLT_WIDTH
+- {static} Color BRANCH_COLOR
+- {static} double BRANCH_ALPHA
+- {static} Color HIT_GLOW_COLOR
+- {static} double HIT_GLOW_ALPHA
+- {static} double HIT_GLOW_RADIUS
+- {static} double HIT_GLOW_SIZE
+- {static} double HIT_CORE_ALPHA
+- {static} double HIT_CORE_RADIUS
+- {static} double HIT_CORE_SIZE
+- {static} int BOLT_SEGMENTS
+- {static} double RANDOM_CENTER
+- {static} double BOLT_JITTER
+- {static} double BRANCH_LINE_WIDTH
+- {static} double BRANCH_START_MIN
+- {static} double BRANCH_START_RANGE
+- {static} double BRANCH_LENGTH
+- {static} double BRANCH_BEND
+- ArrayList<double[]> points
++ <<Create>> LightningEffect(ArrayList<double[]>)
++ void draw(GraphicsContext)
+- void drawSegment(GraphicsContext,double[],double[],double,long)
+- void drawBolt(GraphicsContext,double[],double[],double,Color,long)
+- void drawBranch(GraphicsContext,double[],double[],Color,long)
+}
+
+
+abstract class entity.base.Entity {
+- double x
+- double y
+- boolean isRemoved
++ <<Create>> Entity(double,double)
++ double distanceTo(Entity)
++ double distanceTo(double,double)
++ double getX()
++ double getY()
+# void setPosition(double,double)
++ boolean isRemoved()
++ void remove()
+}
+
+
+class gui.SettingsWindow {
+- {static} double MAX_VOLUME
+- {static} int TITLE_SIZE
+- {static} int FONT_SIZE
+- {static} double FULL_BUTTON_WIDTH
+- {static} double CLOSE_BUTTON_WIDTH
+- {static} double ROOT_SPACING
+- {static} double PAD_Y
+- {static} double PAD_X
+- {static} double WINDOW_WIDTH
+- {static} double WINDOW_HEIGHT
+- {static} double NAME_WIDTH
+- {static} double SLIDER_WIDTH
+- {static} double ROW_SPACING
+- {static} double VALUE_WIDTH
+- {static} String ROOT_STYLE
++ <<Create>> SettingsWindow()
+- HBox createMusicRow()
+- HBox createEffectRow()
+- Button createFullScreenButton()
+- Button createCloseButton()
+- String getFullScreenText()
+- String toPercent(double)
+- HBox createRow(String,Slider,Label)
+- Label createValueLabel(double)
+}
+
+
+class entity.tower.FireTower {
+- {static} double[] BOTTOM
+- {static} int COST
+- {static} int DAMAGE
+- {static} double RANGE
+- {static} double FIRE_DELAY
+- {static} double START_BURN_DPS
+- {static} double START_BURN_TIME
+- {static} double FIREBALL_HEIGHT
+- {static} double UPGRADE_BURN_DPS
+- {static} double UPGRADE_BURN_TIME
+- {static} double FLARE_FADE
+- {static} double EMBER_RATE
+- {static} double EMBER_SPEED
+- {static} int SHOT_EMBERS
+- {static} double SHOT_EMBER_SPEED
+- {static} double RANDOM_CENTER
+- {static} double EMBER_SPREAD
+- {static} double EMBER_RAISE
+- {static} Color EMBER_ORANGE
+- {static} Color EMBER_YELLOW
+- {static} double YELLOW_CHANCE
+- {static} double EMBER_DRIFT
+- {static} double EMBER_EXTRA_SPEED
+- {static} double EMBER_MIN_LIFE
+- {static} double EMBER_LIFE_RANGE
+- {static} double EMBER_MIN_SIZE
+- {static} double EMBER_SIZE_RANGE
+- {static} double GLOW_MIN
+- {static} double GLOW_FLICKER
+- {static} Color OUTER_GLOW_COLOR
+- {static} double OUTER_GLOW_HALF
+- {static} double OUTER_GLOW_RAISE
+- {static} double OUTER_GLOW_WIDTH
+- {static} double OUTER_GLOW_HEIGHT
+- {static} Color INNER_GLOW_COLOR
+- {static} double INNER_GLOW_HALF
+- {static} double INNER_GLOW_WIDTH
+- {static} double INNER_GLOW_HEIGHT
+- {static} double FLICKER_SPEED_A
+- {static} double FLICKER_SIZE_A
+- {static} double FLICKER_SPEED_B
+- {static} double FLICKER_SIZE_B
+- {static} double FLARE_GROW
+- {static} double SWAY_SPEED
+- {static} double WIDTH_PULSE
+- {static} double ROW_HEIGHT
+- {static} double ROW_DRAW_HEIGHT
+- {static} double ROW_PHASE
+- {static} double SWAY_DISTANCE
+- double flare
+- double burnDps
+- double burnDuration
++ <<Create>> FireTower(double,double)
++ String getName()
++ String getSpecialInfo()
+# String getImageName()
+# String getShootSound()
+# Bullet createBullet(Enemy)
++ void upgrade()
++ double getBurnDps()
++ double getBurnDuration()
+# void updateEffects(double)
+- void addEmber(double)
+# void onShoot()
+# void drawEffectsFront(GraphicsContext)
+# void drawParts(GraphicsContext,String,double,double)
+}
+
+
+class application.Launcher {
++ {static} void main(String[])
+}
+
+class entity.bullet.BallistaBolt {
+- {static} double SPEED
+- {static} double DRAW_SIZE
++ <<Create>> BallistaBolt(double,double,Enemy,int)
+# String getImageName()
+# double getDrawSize()
+}
+
+
+class utils.ColorUtils {
++ {static} Color withAlpha(Color,double)
+}
+
+class gui.SidePanel {
+- {static} String CLICK_SOUND
+- {static} String SELECT_TITLE
+- {static} String SELECT_HINT
+- {static} double PANEL_SPACING
+- {static} double PANEL_PAD_WIDE
+- {static} double PANEL_PAD_NARROW
+- {static} double BOX_PAD_Y
+- {static} double BOX_PAD_X
+- {static} double STATS_SPACING
+- {static} double GRID_GAP
+- {static} int GRID_COLUMNS
+- {static} int HEADER_FONT_SIZE
+- {static} int INFO_FONT_SIZE
+- {static} double INFO_MIN_HEIGHT
+- {static} double INFO_BUTTON_WIDTH
+- {static} double INFO_BUTTON_SPACING
+- {static} double INFO_SPACING
+- {static} double INFO_PADDING
+- {static} double WAVE_BUTTON_WIDTH
+- {static} int WAVE_FONT_SIZE
+- {static} double WAVE_BUTTON_HEIGHT
+- {static} double CONTROL_SPACING
+- {static} int STAT_FONT_SIZE
+- {static} double STAT_ICON_SIZE
+- {static} double STAT_ROW_SPACING
+- {static} int BUTTON_FONT_SIZE
+- {static} double ICON_SIZE
+- {static} double ICON_BUTTON_WIDTH
+- {static} double ICON_BUTTON_HEIGHT
+- {static} int FAST_SPEED
+- GameScreen screen
+- GameLogic logic
+- ArrayList<TowerButton> towerButtons
+- Label moneyLabel
+- Label livesLabel
+- Label waveLabel
+- Label scoreLabel
+- Label infoTitle
+- Label infoStats
+- Button upgradeButton
+- Button sellButton
+- Button waveButton
+- Button speedButton
+- Button pauseButton
+- ImageView speedIcon
+- ImageView speedOnIcon
+- ImageView pauseIcon
+- ImageView playIcon
++ <<Create>> SidePanel(GameScreen,GameLogic)
+- VBox createStatsBox()
+- GridPane createTowerGrid()
+- VBox createInfoBox()
+- void sellSelectedTower()
+- Button createWaveButton()
+- HBox createControls()
+- Label createStatLabel()
+- HBox createStatRow(String,Label)
+- Label createHeader(String)
+- Button createButton(String,double)
+- ImageView createIcon(String)
+- Button createIconButton(ImageView,String)
+- void onSpeedClicked()
+- void onPauseClicked()
+- void onSettingsClicked()
+- void selectTowerType(TowerType)
++ void refresh()
+- void refreshTowerButtons()
+- void refreshWaveButton()
+- void refreshControls()
+- void refreshTowerInfo()
+- void refreshUpgradeButton(Tower)
+- void showEmptyInfo()
+}
+
+
+class entity.enemy.UndeadSoldier {
+- {static} int HP
+- {static} double SPEED
+- {static} int REWARD
+- {static} int BASE_DAMAGE
+- {static} double SIZE
++ <<Create>> UndeadSoldier(double,double)
++ String getName()
+# String getImageName()
+}
+
+
+class logic.GameMap {
++ {static} int WIDTH
++ {static} int HEIGHT
++ {static} double PATH_HALF_WIDTH
++ {static} double TOWER_RADIUS
+- {static} int EDGE_MARGIN
+- {static} int AREA_X
+- {static} int AREA_Y
+- {static} int AREA_WIDTH
+- {static} int AREA_HEIGHT
+- {static} int[][] PATH_POINTS
+- {static} double[][] BLOCKED_AREAS
+- ArrayList<double[]> waypoints
+- ArrayList<double[]> blockedAreas
++ <<Create>> GameMap()
++ boolean isInside(double,double)
++ double distanceToPath(double,double)
+- double distanceToSegment(double,double,double,double,double,double)
++ boolean isOnPath(double,double)
++ boolean isBlocked(double,double)
++ boolean isBuildable(double,double)
++ ArrayList<double[]> getWaypoints()
+}
+
+
+class entity.bullet.Fireball {
+- {static} double SPEED
+- {static} double DRAW_SIZE
+- double burnDps
+- double burnDuration
++ <<Create>> Fireball(double,double,Enemy,int,double,double)
+# void onHit(GameLogic)
+# String getImageName()
+# double getDrawSize()
+}
+
+
+class entity.effect.DeathPuff {
+- {static} double LIFE_TIME
+- {static} Color PUFF_COLOR
+- {static} double PUFF_ALPHA
+- {static} int PUFF_COUNT
+- {static} int PUFFS_PER_HALF_TURN
+- {static} double SPREAD
+- {static} double PUFF_SIZE
+- {static} double SHRINK
+- double size
++ <<Create>> DeathPuff(double,double,double)
++ void draw(GraphicsContext)
+}
+
+
+class entity.bullet.Arrow {
+- {static} double SPEED
+- {static} double DRAW_SIZE
++ <<Create>> Arrow(double,double,Enemy,int)
+# String getImageName()
+# double getDrawSize()
+}
+
+
+class entity.tower.IceTower {
+- {static} double[][] PIVOT
+- {static} int COST
+- {static} int DAMAGE
+- {static} double RANGE
+- {static} double FIRE_DELAY
+- {static} double START_SLOW
+- {static} int PERCENT
+- {static} double SHARD_HEIGHT
+- {static} int UPGRADE_DAMAGE
+- {static} double UPGRADE_RANGE
+- {static} double UPGRADE_SLOW
+- {static} double SNOW_RATE
+- {static} double RANDOM_CENTER
+- {static} double SNOW_SPREAD
+- {static} double SNOW_HEIGHT
+- {static} double SNOW_DRIFT
+- {static} double SNOW_MIN_FALL
+- {static} double SNOW_FALL_RANGE
+- {static} double SNOW_LIFE
+- {static} double SNOW_SIZE_RANGE
+- {static} Color SNOW_COLOR
+- {static} Color GROUND_GLOW_COLOR
+- {static} double GROUND_GLOW_MIN
+- {static} double GROUND_GLOW_PULSE
+- {static} double GROUND_GLOW_HALF
+- {static} double GROUND_GLOW_DROP
+- {static} double GROUND_GLOW_WIDTH
+- {static} double GROUND_GLOW_HEIGHT
+- {static} Color CRYSTAL_GLOW_COLOR
+- {static} double CRYSTAL_GLOW_MIN
+- {static} double CRYSTAL_GLOW_PULSE
+- {static} double CRYSTAL_PULSE_SPEED
+- {static} double CRYSTAL_GLOW_HALF
+- {static} double CRYSTAL_GLOW_RAISE
+- {static} double CRYSTAL_GLOW_SIZE
+- {static} double FLOAT_HEIGHT
+- {static} double RECOIL_LIFT
+- {static} double TILT_SPEED
+- {static} double RECOIL_GROW
+- double slowFactor
++ <<Create>> IceTower(double,double)
++ String getName()
++ String getSpecialInfo()
+# String getImageName()
+# String getShootSound()
+# Bullet createBullet(Enemy)
++ void upgrade()
++ double getSlowFactor()
+# void updateEffects(double)
+# void drawEffectsBehind(GraphicsContext)
+# void drawEffectsFront(GraphicsContext)
+# void drawParts(GraphicsContext,String,double,double)
+}
+
+
+class entity.effect.Explosion {
+- {static} double LIFE_TIME
+- {static} double START_SIZE
+- {static} double GROW_SIZE
+- {static} Color FIRE_COLOR
+- {static} double FIRE_ALPHA
+- {static} Color CORE_COLOR
+- {static} double CORE_ALPHA
+- {static} double CORE_OFFSET
+- double radius
++ <<Create>> Explosion(double,double,double)
++ void draw(GraphicsContext)
+}
+
+
+enum logic.TowerType {
++  ARCHER
++  CANNON
++  BALLISTA
++  ICE
++  FIRE
++  LIGHTNING
+- String displayName
+- int cost
+- String imageName
+- int unlockAfterWave
+~ <<Create>> TowerType(String,int,String,int)
++ Tower createTower(double,double)
++ String getDisplayName()
++ int getCost()
++ String getImageName()
++ int getUnlockAfterWave()
+}
+
+
+class logic.GameLogic {
++ {static} int START_MONEY
++ {static} int START_LIVES
++ {static} int WAVE_BONUS
+- {static} int SCORE_PER_GOLD
+- {static} double TEXT_RAISE
+- {static} int TOWER_GAP
+- {static} int CLICK_MARGIN
+- GameMap map
+- WaveManager waveManager
+- ArrayList<Enemy> enemies
+- ArrayList<Tower> towers
+- ArrayList<Bullet> bullets
+- ArrayList<Effect> effects
+- int money
+- int lives
+- int score
+- boolean isWaveRunning
+- boolean isGameOver
+- boolean isVictory
++ <<Create>> GameLogic()
++ void update(double)
+- void updateEntities(double)
+- void checkEnemies()
+- void removeFinished()
+- void checkWaveEnd()
++ boolean startNextWave()
++ void loseLives(int)
++ void damageEnemy(Enemy,int)
++ boolean canPlaceTower(double,double)
++ int getWavesCleared()
++ boolean isUnlocked(TowerType)
++ int countUnlocked()
++ boolean hasBoss()
++ boolean buyTower(TowerType,double,double)
++ boolean upgradeTower(Tower)
++ boolean sellTower(Tower)
++ Tower getTowerAt(double,double)
++ void addEnemy(Enemy)
++ void addBullet(Bullet)
++ void addEffect(Effect)
++ GameMap getMap()
++ WaveManager getWaveManager()
++ ArrayList<Enemy> getEnemies()
++ ArrayList<Tower> getTowers()
++ ArrayList<Bullet> getBullets()
++ ArrayList<Effect> getEffects()
++ int getMoney()
++ int getLives()
++ int getScore()
++ int getWave()
++ boolean isWaveRunning()
++ boolean isGameOver()
++ boolean isVictory()
+}
+
+
+class application.Main {
+- {static} Stage stage
+- {static} Scene scene
+- {static} Group content
++ void start(Stage)
+- {static} Scene createScene()
+- {static} void fitToWindow()
++ {static} void toggleFullScreen()
++ {static} boolean isFullScreen()
++ {static} Stage getStage()
++ {static} void showMenu()
++ {static} void showGame()
++ {static} void main(String[])
+}
+
+
+class entity.enemy.InfernoDragon {
+- {static} int HP
+- {static} double SPEED
+- {static} int REWARD
+- {static} int BASE_DAMAGE
+- {static} double SIZE
+- {static} double MIN_SLOW_FACTOR
++ <<Create>> InfernoDragon(double,double)
++ String getName()
+# String getImageName()
++ boolean isBoss()
++ void applyBurn(double,double)
++ void applyStun(double)
++ void applySlow(double,double)
+}
+
+
+abstract class entity.tower.Tower {
++ {static} int MAX_LEVEL
+- {static} double RECOIL_TIME
+- {static} double MIN_TURN_SCALE
+- {static} double TURN_SPEED
+- {static} double AIM_STRENGTH
+- {static} double MAX_AIM_UP
+- {static} double MAX_AIM_DOWN
+- {static} double AIM_SPEED
+- {static} int BASE_DRAW_HEIGHT
+- {static} int HEIGHT_PER_LEVEL
+- {static} int GROUND_OFFSET
+- {static} int UPGRADE_COST_MULTIPLY
+- {static} int UPGRADE_COST_DIVIDE
+- {static} int SELL_PERCENT
+- {static} int FULL_PERCENT
+- {static} int STAR_START
+- {static} int STAR_GAP
+- {static} int STAR_HALF
+- {static} int STAR_TOP
+- {static} int STAR_SIZE
+- {static} Color STAR_BORDER
+- {static} double RANGE_FILL_ALPHA
+- int baseCost
+- ArrayList<Particle> particles
+- int damage
+- double range
+- double fireDelay
+- double cooldown
+- int level
+- int totalSpent
+- double recoil
+- double turn
+- double aim
+- double time
++ <<Create>> Tower(double,double,int,int,double,double)
++ {abstract}String getName()
+# {abstract}String getImageName()
+# {abstract}String getShootSound()
+# {abstract}Bullet createBullet(Enemy)
++ void update(double,GameLogic)
+- void shoot(Enemy,GameLogic)
+- void updateParticles(double)
+- void turnTowards(Enemy,double)
+- void aimAt(Enemy,double)
+# boolean canTurn()
+# double getTurn()
+# double getAim()
+# double getRecoil()
+# {abstract}void drawParts(GraphicsContext,String,double,double)
+# void drawPart(GraphicsContext,String,double,double,double,double,double,double,double)
+# void turnToTarget(GraphicsContext,double)
+# void onShoot()
+# void updateEffects(double)
+# void drawEffectsBehind(GraphicsContext)
+# void drawEffectsFront(GraphicsContext)
+# double getDrawHeight()
+# double getTopY()
+# int getFacing()
++ Enemy findTarget(ArrayList<Enemy>)
++ boolean canUpgrade()
++ int getUpgradeCost()
++ void upgrade()
++ int getSellValue()
++ void draw(GraphicsContext)
+- void drawStars(GraphicsContext)
++ {abstract}String getSpecialInfo()
++ void drawRange(GraphicsContext,Color)
+# double getTime()
+# void addParticle(Particle)
++ int getDamage()
+# void setDamage(int)
+# void setRange(double)
+# void setFireDelay(double)
++ double getRange()
++ double getFireDelay()
++ double getCooldown()
++ int getLevel()
++ int getTotalSpent()
+}
+
+
+class gui.TowerButton {
+- {static} String HAND_CURSOR
+- {static} String NORMAL
+- {static} String SELECTED
+- {static} String DISABLED
+- {static} double ICON_WIDTH
+- {static} double ICON_HEIGHT
+- {static} double GREY_BRIGHTNESS
+- {static} int FONT_SIZE
+- {static} double BUTTON_WIDTH
+- {static} double BUTTON_HEIGHT
+- TowerType type
+- ImageView icon
+- ColorAdjust grey
++ <<Create>> TowerButton(TowerType)
+- String getNormalText()
++ void updateLook(boolean,boolean,boolean)
++ TowerType getType()
+}
+
+
+interface entity.base.Renderable {
+~ void draw(GraphicsContext)
+}
+
+class entity.tower.CannonTower {
+- {static} double[][] PIVOT
+- {static} int COST
+- {static} int DAMAGE
+- {static} double RANGE
+- {static} double FIRE_DELAY
+- {static} double START_SPLASH
+- {static} double MUZZLE_HEIGHT
+- {static} int UPGRADE_DAMAGE
+- {static} double UPGRADE_SPLASH
+- {static} int BARREL_LENGTH
+- {static} double MUZZLE_DROP
+- {static} int SMOKE_COUNT
+- {static} double SMOKE_MIN_SPEED
+- {static} double SMOKE_SPEED_RANGE
+- {static} double SMOKE_MIN_LIFE
+- {static} double SMOKE_LIFE_RANGE
+- {static} double SMOKE_MIN_SIZE
+- {static} double SMOKE_SIZE_RANGE
+- {static} Color SMOKE_COLOR
+- {static} double FLASH_LIFE
+- {static} double FLASH_SIZE
+- {static} Color FLASH_COLOR
+- {static} double RECOIL_DISTANCE
+- {static} double RECOIL_DROP
+- double splashRadius
++ <<Create>> CannonTower(double,double)
++ String getName()
++ String getSpecialInfo()
+# String getImageName()
+# String getShootSound()
+# Bullet createBullet(Enemy)
++ void upgrade()
++ double getSplashRadius()
+# boolean canTurn()
+# void onShoot()
+# void drawParts(GraphicsContext,String,double,double)
+}
+
+
+abstract class entity.effect.Effect {
+- double lifeTime
+- double age
++ <<Create>> Effect(double,double,double)
++ void update(double,GameLogic)
+# double getProgress()
+}
+
+
+class entity.enemy.DemonBrute {
+- {static} int HP
+- {static} double SPEED
+- {static} int REWARD
+- {static} int BASE_DAMAGE
+- {static} double SIZE
+- {static} double RAGE_SPEED
++ <<Create>> DemonBrute(double,double)
++ String getName()
+# String getImageName()
++ double getCurrentSpeed()
+}
+
+
+class entity.effect.FloatingText {
+- {static} double LIFE_TIME
+- {static} int FONT_SIZE
+- {static} double SHADOW_ALPHA
+- {static} double SHADOW_LEFT
+- {static} double TEXT_LEFT
+- {static} double RISE_HEIGHT
+- String text
+- Color color
++ <<Create>> FloatingText(double,double,String,Color)
++ void draw(GraphicsContext)
+}
+
+
+class entity.enemy.DarkKnight {
+- {static} int ARMOR
+- {static} int HP
+- {static} double SPEED
+- {static} int REWARD
+- {static} int BASE_DAMAGE
+- {static} double SIZE
++ <<Create>> DarkKnight(double,double)
++ String getName()
+# String getImageName()
++ void takeDamage(int)
+}
+
+
+class gui.StartScreen {
+- {static} String CLICK_SOUND
+- {static} double LOGO_WIDTH
+- {static} double LOGO_SHADOW
+- {static} int SUBTITLE_SIZE
+- {static} double SUBTITLE_SHADOW
+- {static} double BUTTON_WIDTH
+- {static} int BUTTON_FONT_SIZE
+- {static} double BOX_SPACING
+- {static} double BOX_WIDTH
+- {static} double BOX_HEIGHT
+- {static} double BOX_PADDING
+- {static} double BOX_LEFT_MARGIN
+- {static} String BOX_STYLE
+- {static} String HOW_TO_PLAY
++ <<Create>> StartScreen()
+- ImageView createLogo()
+- Label createSubtitle()
+- Button createMenuButton(String)
+- Button createPlayButton()
+- Button createHowButton()
+- Button createSettingsButton()
+- Button createExitButton()
+- void showHowToPlay()
+}
+
+
+class gui.GameCanvas {
++ {static} double MIN_ZOOM
++ {static} double MAX_ZOOM
+- {static} String CLICK_SOUND
+- {static} double ZOOM_STEP
+- {static} double GHOST_ALPHA
+- {static} double BANNER_TIME
+- {static} Color BANNER_BACK
+- {static} double BANNER_BACK_ALPHA
+- {static} Color BANNER_LINE
+- {static} double BANNER_TOP
+- {static} double BANNER_HEIGHT
+- {static} double BANNER_BOTTOM
+- {static} int BANNER_FONT_SIZE
+- {static} double SHADOW_DROP
+- {static} double TEXT_DROP
+- GameScreen screen
+- GameLogic logic
+- TowerType placingType
+- Tower selectedTower
+- double mouseX
+- double mouseY
+- boolean isMouseInside
+- String bannerText
+- double bannerTimer
+- double zoom
+- double camX
+- double camY
+- double dragX
+- double dragY
++ <<Create>> GameCanvas(GameScreen,GameLogic)
+- void updateMouse(MouseEvent)
+- void handleScroll(ScrollEvent)
+- void changeZoom(double)
+- void handleDrag(MouseEvent)
+- void keepCameraInside()
+- void handleClick(MouseEvent)
+- void handleLeftClick()
+- void placeTower()
+- void selectTower()
++ void render()
+- void drawEntities(GraphicsContext)
+- void drawPlacingPreview(GraphicsContext)
++ void showBanner(String)
++ void updateBanner(double)
+- void drawBanner(GraphicsContext)
++ void setPlacingType(TowerType)
++ TowerType getPlacingType()
++ Tower getSelectedTower()
++ double getZoom()
++ void clearSelection()
+}
+
+
+interface entity.base.Upgradable {
+~ boolean canUpgrade()
+~ int getUpgradeCost()
+~ void upgrade()
+~ int getLevel()
+}
+
+
+
+entity.tower.Tower <|-- entity.tower.BallistaTower
+entity.bullet.Bullet <|-- entity.bullet.IceShard
+entity.bullet.Bullet <|-- entity.bullet.CannonBall
+entity.tower.Tower <|-- entity.tower.ArcherTower
+entity.base.Entity <|-- entity.bullet.Bullet
+entity.tower.Tower <|-- entity.tower.LightningTower
+javafx.scene.layout.StackPane <|-- gui.GameScreen
+entity.enemy.Enemy <|-- entity.enemy.SkeletonArcher
+entity.bullet.Bullet <|-- entity.bullet.LightningBolt
+entity.base.Damageable <|.. entity.enemy.Enemy
+entity.base.Entity <|-- entity.enemy.Enemy
+entity.effect.Effect <|-- entity.effect.LightningEffect
+entity.base.Updatable <|.. entity.base.Entity
+entity.base.Renderable <|.. entity.base.Entity
+javafx.stage.Stage <|-- gui.SettingsWindow
+entity.tower.Tower <|-- entity.tower.FireTower
+entity.bullet.Bullet <|-- entity.bullet.BallistaBolt
+javafx.scene.layout.VBox <|-- gui.SidePanel
+entity.enemy.Enemy <|-- entity.enemy.UndeadSoldier
+entity.bullet.Bullet <|-- entity.bullet.Fireball
+entity.effect.Effect <|-- entity.effect.DeathPuff
+entity.bullet.Bullet <|-- entity.bullet.Arrow
+entity.tower.Tower <|-- entity.tower.IceTower
+entity.effect.Effect <|-- entity.effect.Explosion
+javafx.application.Application <|-- application.Main
+entity.enemy.Enemy <|-- entity.enemy.InfernoDragon
+entity.base.Upgradable <|.. entity.tower.Tower
+entity.base.Entity <|-- entity.tower.Tower
+javafx.scene.control.Button <|-- gui.TowerButton
+entity.tower.Tower <|-- entity.tower.CannonTower
+entity.base.Entity <|-- entity.effect.Effect
+entity.enemy.Enemy <|-- entity.enemy.DemonBrute
+entity.effect.Effect <|-- entity.effect.FloatingText
+entity.enemy.Enemy <|-- entity.enemy.DarkKnight
+javafx.scene.layout.StackPane <|-- gui.StartScreen
+javafx.scene.canvas.Canvas <|-- gui.GameCanvas
+@enduml
