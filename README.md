@@ -10,6 +10,10 @@
 | :---: | :---: |
 | ![การเล่น](docs/gameplay.jpg) | ![บอส](docs/boss.jpg) |
 
+## คลิปนำเสนอ
+
+[ดาวน์โหลดคลิปนำเสนอ (MP4)](https://github.com/Srphop/Kingdom-Tower-Defense/releases/download/v1.0/KingdomTowerDefense_final_v4.mp4) หรือดูทั้งหมดในหน้า [Releases](https://github.com/Srphop/Kingdom-Tower-Defense/releases/tag/v1.0)
+
 ## ผู้จัดทำ
 
 | ชื่อ | รหัสนิสิต |
